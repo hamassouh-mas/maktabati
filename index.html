@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8a1c2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتبتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>مكتبتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141212);--card:light-dark(#fff,#1e1b1b);--ink:light-dark(#1b1717,#efe9e6);--mute:light-dark(#6d6463,#a99f9c);--line:light-dark(#e6e0dc,#332d2c);--red:light-dark(#8a1c2b,#c44a58);--teal:light-dark(#0f7c7a,#4fbdb9);--wood:light-dark(#5a3a28,#3a2a20)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) max(4vw,14px) calc(130px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(32px,8vw,46px)/1.05 "Reem Kufi",sans-serif;margin:0;color:var(--red)}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+.stats{display:flex;gap:18px;font-size:14px;color:var(--mute)}
+.stats b{display:block;font:700 22px/1 "Reem Kufi";color:var(--ink)}
+.shelf{margin:16px 0 6px;padding:14px 10px;border-radius:6px;min-height:190px;display:flex;align-items:end;gap:3px;overflow-x:auto;box-shadow:inset 0 -14px 0 var(--wood),inset 0 -22px 12px -8px rgba(0,0,0,.25)}
+.spine{flex:none;width:30px;border-radius:3px 3px 1px 1px;border:0;cursor:pointer;color:#fff;writing-mode:vertical-rl;font:500 12px/1 "IBM Plex Sans Arabic";padding:10px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:inset -4px 0 0 rgba(0,0,0,.18),inset 2px 0 0 rgba(255,255,255,.18);transition:transform .2s}
+.spine:hover,.spine:focus-visible{transform:translateY(-8px);outline:2px solid var(--teal)}
+.empty-shelf{color:var(--mute);font-size:14px;margin:auto;padding-bottom:30px;text-align:center}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;display:grid;gap:8px}
+input,select,textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:38px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.list{display:grid;gap:10px;margin-top:6px}
+.bk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:start;color:inherit;font:inherit;width:100%}
+.cov{width:56px;height:78px;border-radius:4px;display:grid;place-items:center;color:#fff;font:700 22px "Reem Kufi";background-size:cover;background-position:center;overflow:hidden}
+.bk h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.bk p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.tag{font-size:13px;padding:3px 9px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.tag.lent{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.none{text-align:center;color:var(--mute);padding:40px 10px}
+.dock{position:fixed;inset-inline:0;bottom:0;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%);z-index:9}
+.dock button{border:0;border-radius:999px;padding:14px 22px;font:600 17px "IBM Plex Sans Arabic";cursor:pointer;min-height:52px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.scanb{background:var(--red);color:#fff;flex:1;max-width:280px}
+.addb{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+form{padding:18px;display:grid;gap:10px}
+h2{margin:0 0 4px;font:700 24px "Reem Kufi";color:var(--red)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .cov{flex:none}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font:600 15px "IBM Plex Sans Arabic";cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.del{color:var(--red)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.acts .pri{flex:1}
+#scan{width:min(520px,96vw)}
+.scanbox{padding:16px;display:grid;gap:10px}
+#reader{width:100%;min-height:240px;background:#000;border-radius:12px;overflow:hidden;position:relative}
+#reader video{width:100%!important;display:block}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.found{background:color-mix(in srgb,var(--teal) 10%,transparent);border-radius:10px;padding:8px 12px;font-size:14px}
+.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--mute)}
+.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.warn{color:var(--red)}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>مكتبتي</h1><p class="sub">أرشيف كتبي · محفوظ على هذا الجهاز فقط</p></div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="shelf" id="shelf"></div>
+<div class="tools">
+  <input id="q" type="search" placeholder="ابحث بالعنوان، المؤلف، الرف، ISBN…" autocomplete="off">
+  <div class="chips" id="cats"></div>
+  <div class="row">
+    <select id="fstatus" aria-label="الحالة"><option value="">كل الحالات</option></select>
+    <select id="sort" aria-label="الترتيب"><option value="new">الأحدث إضافة</option><option value="title">العنوان</option><option value="author">المؤلف</option><option value="shelf">الرف</option></select>
+  </div>
+</div>
+<div class="list" id="list"></div>
+<details class="foot" id="backup">
+  <summary>النسخة الاحتياطية <span id="bkinfo" style="margin-inline-start:8px"></span></summary>
+  <p>كتبك محفوظة على هذا التلفون بس. احفظ نسخة احتياطية كل فترة (على الإيميل، Google Drive أو iCloud)، لأنه إذا ضاع التلفون أو انمسحت بيانات المتصفح بتروح.</p>
+  <div class="acts"><button class="btn pri" id="exp" type="button">حفظ نسخة احتياطية</button><label class="btn" style="display:flex;align-items:center;color:var(--ink)">استرجاع من ملف<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+</details>
+</div>
+<div class="dock">
+  <button class="scanb" id="scanBtn" type="button">مسح باركود</button>
+  <button class="addb" id="add" type="button">إضافة يدوي</button>
+</div>
+
+<dialog id="scan">
+  <div class="scanbox">
+    <h2 tabindex="-1" id="sh">مسح الباركود</h2>
+    <div id="reader"></div>
+    <p class="hint" id="scanHint">وجّه الكاميرا على الباركود اللي على ظهر الكتاب</p>
+    <div class="row"><input id="isbnIn" inputmode="numeric" placeholder="أو اكتب رقم ISBN"><button class="btn" id="isbnGo" type="button" style="flex:0 0 auto">بحث</button></div>
+    <button class="btn" id="scanClose" type="button">إلغاء</button>
+  </div>
+</dialog>
+
+<dialog id="dlg">
+<form id="frm">
+  <h2 id="fh" tabindex="-1">كتاب جديد</h2>
+  <div class="found" id="found" hidden></div>
+  <div class="photo">
+    <div class="cov" id="pcov">؟</div>
+    <label class="btn" style="display:flex;align-items:center;justify-content:center;color:var(--ink);flex:1">تصوير الغلاف أو اختيار صورة<input type="file" id="fcover" accept="image/*" hidden></label>
+  </div>
+  <label>العنوان *<input id="ftitle" required></label>
+  <label>المؤلف<input id="fauthor" list="authors"></label>
+  <datalist id="authors"></datalist>
+  <div class="row">
+    <label>التصنيف<select id="fcat"></select></label>
+    <label>اللغة<select id="flang"><option>عربي</option><option>إنكليزي</option><option>فرنسي</option><option>مترجم</option><option>أخرى</option></select></label>
+  </div>
+  <div class="row">
+    <label>دار النشر<input id="fpub" list="pubs"></label>
+    <label>سنة النشر<input id="fyear" inputmode="numeric" maxlength="4"></label>
+  </div>
+  <datalist id="pubs"></datalist>
+  <div class="row">
+    <label>الرف / المكان<input id="fshelf" placeholder="مثلاً: رف 3" list="shelves"></label>
+    <label>ISBN<input id="fisbn" inputmode="numeric"></label>
+  </div>
+  <datalist id="shelves"></datalist>
+  <div class="row">
+    <label>الحالة<select id="fst"></select></label>
+    <label>مُعار لـ<input id="flent" placeholder="اسم الشخص"></label>
+  </div>
+  <label>ملاحظات<textarea id="fnotes" rows="3"></textarea></label>
+  <div class="acts">
+    <button class="btn pri" type="submit">حفظ</button>
+    <button class="btn" type="button" id="cancel">إلغاء</button>
+    <button class="btn del" type="button" id="delb" hidden>حذف</button>
+  </div>
+  <div id="confirmDel" hidden class="acts"><span style="align-self:center;color:var(--red)">متأكد من الحذف؟</span><button class="btn del" type="button" id="yesDel">نعم، احذف</button></div>
+</form>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+{
+const CATS=['رواية','شعر','قصة','تاريخ','فلسفة','سينما','تصوير','فن','مسرح','دين','علوم','سيرة','أطفال','مراجع','أخرى'];
+const COLS=['#8a1c2b','#1f4e79','#2d6a4f','#7a4b1e','#4b3a78','#0f7c7a','#9c3d0f','#3f3f46','#a0144f','#245f73','#6b5b2e','#5b2333','#1d3a5f','#55606e','#7c5c45'];
+const STS=['غير مقروء','قيد القراءة','مقروء','أريد شراءه'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colOf=c=>COLS[Math.max(0,CATS.indexOf(c))%COLS.length];
+const okImg=s=>typeof s==='string'&&(s.startsWith('data:image/')||s.startsWith('https://'));
+let books=[],cat='',editing=null,cover='',scanner=null,busy=false;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)};
+
+/* ---------- storage: IndexedDB on this device ---------- */
+let dbp=null;
+const idb=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('maktabati',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const tx=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('books',mode),s=t.objectStore('books'),out=fn(s);t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error)})};
+const dbAll=()=>tx('readonly',s=>s.getAll());
+const dbPut=b=>tx('readwrite',s=>s.put(b));
+const dbDel=id=>tx('readwrite',s=>s.delete(id));
+const meta=(k,v)=>{try{if(v===undefined)return localStorage.getItem('mk-'+k);localStorage.setItem('mk-'+k,v)}catch(e){}};
+
+$('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('fst').innerHTML=STS.map(c=>`<option>${c}</option>`).join('');
+$('fstatus').innerHTML+=STS.map(c=>`<option>${c}</option>`).join('')+'<option value="lent">مُعارة</option>';
+
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),fs=$('fstatus').value,so=$('sort').value;
+  const r=books.filter(b=>(!cat||b.cat===cat)&&(!fs||(fs==='lent'?b.lent:b.st===fs))&&(!q||[b.title,b.author,b.shelf,b.notes,b.lent,b.year,b.isbn,b.pub].join(' ').toLowerCase().includes(q)));
+  const k={title:'title',author:'author',shelf:'shelf'}[so];
+  return r.sort(k?(a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),'ar'):(a,b)=>(b.at||0)-(a.at||0));
+}
+const covStyle=b=>`background-color:${colOf(b.cat)};${okImg(b.cover)?`background-image:url('${esc(b.cover)}')`:''}`;
+function render(){
+  const r=filtered();
+  $('stats').innerHTML=`<span><b>${books.length}</b>كتاب</span><span><b>${books.filter(b=>b.st==='مقروء').length}</b>مقروء</span><span><b>${books.filter(b=>b.lent).length}</b>مُعار</span>`;
+  const used=CATS.filter(c=>books.some(b=>b.cat===c));
+  $('cats').innerHTML=used.length?`<button class="chip ${cat?'':'on'}" data-c="">الكل</button>`+used.map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${esc(c)} · ${books.filter(b=>b.cat===c).length}</button>`).join(''):'';
+  $('shelf').innerHTML=r.length?r.slice(0,80).map(b=>`<button class="spine" data-id="${esc(b.id)}" style="height:${120+((b.title||'').length*7%50)}px;background:${colOf(b.cat)}" title="${esc(b.title)}">${esc(b.title)}</button>`).join(''):`<span class="empty-shelf">${books.length?'ما في نتائج':'الرف فاضي<br>امسح باركود أول كتاب'}</span>`;
+  $('list').innerHTML=r.length?r.map(b=>`<button class="bk" data-id="${esc(b.id)}"><div class="cov" style="${covStyle(b)}">${okImg(b.cover)?'':esc((b.title||'؟').trim()[0])}</div><div><h3>${esc(b.title)}</h3><p>${esc(b.author||'مؤلف غير معروف')}${b.shelf?' · '+esc(b.shelf):''}</p></div>${b.lent?`<span class="tag lent">عند ${esc(b.lent)}</span>`:`<span class="tag">${esc(b.st)}</span>`}</button>`).join(''):`<div class="none">${books.length?'ما في كتب بتطابق البحث':'لسا ما في كتب. اكبس «مسح باركود» ووجّه الكاميرا على ظهر الكتاب.'}</div>`;
+  const uniq=k=>[...new Set(books.map(b=>b[k]).filter(Boolean))];
+  $('authors').innerHTML=uniq('author').map(a=>`<option value="${esc(a)}">`).join('');
+  $('shelves').innerHTML=uniq('shelf').map(a=>`<option value="${esc(a)}">`).join('');
+  $('pubs').innerHTML=uniq('pub').map(a=>`<option value="${esc(a)}">`).join('');
+  const last=+meta('lastBackup')||0,days=last?Math.floor((Date.now()-last)/864e5):null;
+  $('bkinfo').textContent=last?(days?`· آخر نسخة قبل ${days} يوم`:'· آخر نسخة اليوم'):(books.length?'· ما في نسخة لسا':'');
+  $('bkinfo').className=(books.length>=5&&(days===null||days>30))?'warn':'';
+}
+
+/* ---------- form ---------- */
+function setCov(src,title,c){const p=$('pcov');p.style.backgroundColor=colOf(c);p.style.backgroundImage=okImg(src)?`url('${src}')`:'';p.textContent=okImg(src)?'':((title||'؟').trim()[0]||'؟')}
+function open(b,prefill,note){
+  editing=b||null;const v=b||prefill||{};cover=v.cover||'';
+  $('fh').textContent=b?'تعديل الكتاب':'كتاب جديد';
+  $('found').hidden=!note;$('found').textContent=note||'';
+  $('ftitle').value=v.title||'';$('fauthor').value=v.author||'';$('fcat').value=v.cat||'رواية';$('flang').value=v.lang||'عربي';
+  $('fpub').value=v.pub||'';$('fyear').value=v.year||'';$('fshelf').value=v.shelf||meta('lastShelf')||'';$('fisbn').value=v.isbn||'';
+  $('fst').value=v.st||'غير مقروء';$('flent').value=v.lent||'';$('fnotes').value=v.notes||'';
+  if(b)$('fshelf').value=b.shelf||'';
+  $('fcover').value='';$('delb').hidden=!b;$('confirmDel').hidden=true;setCov(cover,v.title,v.cat||'رواية');
+  $('dlg').showModal();$('fh').focus();
+}
+function shrink(blob,W=260){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const sc=Math.min(1,W/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.75))};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
+$('add').onclick=()=>open();
+$('cancel').onclick=()=>$('dlg').close();
+$('delb').onclick=()=>{$('confirmDel').hidden=false};
+$('yesDel').onclick=async()=>{const b=editing;await dbDel(b.id);books=books.filter(x=>x.id!==b.id);$('dlg').close();render();toast('انحذف الكتاب')};
+$('fcover').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{cover=await shrink(f);setCov(cover,$('ftitle').value,$('fcat').value)}catch(_){toast('ما قدرت أقرأ الصورة')}};
+$('fcat').onchange=()=>setCov(cover,$('ftitle').value,$('fcat').value);
+$('frm').onsubmit=async e=>{
+  e.preventDefault();
+  const b={id:editing?.id||('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),at:editing?.at||Date.now(),
+    title:$('ftitle').value.trim(),author:$('fauthor').value.trim(),cat:$('fcat').value,lang:$('flang').value,pub:$('fpub').value.trim(),
+    year:$('fyear').value.trim(),shelf:$('fshelf').value.trim(),isbn:$('fisbn').value.replace(/[^0-9Xx]/g,''),st:$('fst').value,
+    lent:$('flent').value.trim(),notes:$('fnotes').value.trim(),cover};
+  if(!b.title)return;
+  try{await dbPut(b)}catch(err){toast('ما انحفظ! جرّب مرة تانية');return}
+  if(b.shelf)meta('lastShelf',b.shelf);
+  books=editing?books.map(x=>x.id===b.id?b:x):[b,...books];
+  $('dlg').close();render();toast(editing?'انحفظ التعديل':'انضاف الكتاب');
+};
+const pick=e=>{const t=e.target.closest('[data-id]');if(t)open(books.find(b=>b.id===t.dataset.id))};
+$('list').onclick=pick;$('shelf').onclick=pick;
+$('cats').onclick=e=>{const t=e.target.closest('[data-c]');if(t){cat=t.dataset.c;render()}};
+['q','fstatus','sort'].forEach(i=>$(i).addEventListener('input',render));
+
+/* ---------- ISBN lookup ---------- */
+const normIsbn=s=>{s=String(s).replace(/[^0-9Xx]/g,'').toUpperCase();if(s.length===10){let t=0;for(let i=0;i<9;i++)t+=(10-i)*+s[i];const c=(11-t%11)%11;if((c===10?'X':String(c))!==s[9])return'';const b='978'+s.slice(0,9);let u=0;for(let i=0;i<12;i++)u+=(+b[i])*(i%2?3:1);return b+((10-u%10)%10)}return s.length===13&&/^97[89]/.test(s)?s:''};
+async function getJSON(u){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(u,{signal:ctl.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(t)}}
+async function lookup(isbn){
+  const out={isbn};
+  const g=await getJSON('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn);
+  const v=g&&g.items&&g.items[0]&&g.items[0].volumeInfo;
+  if(v){out.title=[v.title,v.subtitle].filter(Boolean).join(': ');out.author=(v.authors||[]).join('، ');out.year=(v.publishedDate||'').slice(0,4);out.pub=v.publisher||'';
+    out.lang={ar:'عربي',en:'إنكليزي',fr:'فرنسي'}[v.language]||'';const th=v.imageLinks&&(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail);if(th)out.coverUrl=th.replace(/^http:/,'https:').replace('&edge=curl','')}
+  if(!out.title){
+    const o=await getJSON('https://openlibrary.org/api/books?bibkeys=ISBN:'+isbn+'&format=json&jscmd=data');const d=o&&o['ISBN:'+isbn];
+    if(d){out.title=d.title||'';out.author=(d.authors||[]).map(a=>a.name).join('، ');out.year=((d.publish_date||'').match(/\d{4}/)||[''])[0];out.pub=((d.publishers||[])[0]||{}).name||'';if(d.cover)out.coverUrl=(d.cover.medium||d.cover.large||'').replace(/^http:/,'https:')}
+  }
+  if(!out.coverUrl&&out.title)out.coverUrl='https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false';
+  if(out.coverUrl){try{const r=await fetch(out.coverUrl);if(r.ok){const bl=await r.blob();if(bl.size>1500)out.cover=await shrink(bl)}}catch(e){}if(!out.cover&&out.coverUrl.startsWith('https://')&&!out.coverUrl.includes('default=false'))out.cover=out.coverUrl}
+  delete out.coverUrl;if(!out.lang)delete out.lang;
+  return out;
+}
+async function handleIsbn(raw){
+  if(busy)return;const isbn=normIsbn(raw);
+  if(!isbn){toast('هاد مو رقم ISBN كتاب');return}
+  busy=true;await stopScan();$('scan').close();
+  const dup=books.find(b=>b.isbn===isbn);
+  if(dup){busy=false;toast('الكتاب موجود بمكتبتك');open(dup);return}
+  toast('عم دوّر على معلومات الكتاب…');
+  const info=navigator.onLine?await lookup(isbn):{isbn};
+  busy=false;
+  open(null,info,info.title?'لقيت معلومات الكتاب ✓ راجعها وكمّل الباقي':(navigator.onLine?'ما لقيت معلومات عن هالرقم، عبّيها بإيدك':'ما في إنترنت، عبّي المعلومات بإيدك'));
+}
+
+/* ---------- scanner ---------- */
+async function stopScan(){if(scanner){try{if(scanner.isScanning)await scanner.stop();scanner.clear()}catch(e){}scanner=null}}
+$('scanBtn').onclick=async()=>{
+  $('isbnIn').value='';$('scanHint').textContent='وجّه الكاميرا على الباركود اللي على ظهر الكتاب';$('scan').showModal();$('sh').focus();
+  if(typeof Html5Qrcode==='undefined'){$('scanHint').textContent='ماسح الباركود بدو إنترنت لأول مرة. اكتب الرقم بإيدك.';return}
+  try{
+    const F=Html5QrcodeSupportedFormats;
+    scanner=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128],useBarCodeDetectorIfSupported:true,verbose:false});
+    await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(h*.5,w*.45))})},txt=>{if(navigator.vibrate)navigator.vibrate(60);handleIsbn(txt)},()=>{});
+  }catch(e){$('scanHint').textContent='ما قدرت افتح الكاميرا. اسمح للتطبيق باستعمالها من الإعدادات، أو اكتب الرقم بإيدك.';}
+};
+$('scanClose').onclick=async()=>{await stopScan();$('scan').close()};
+$('scan').addEventListener('close',stopScan);
+$('isbnGo').onclick=()=>handleIsbn($('isbnIn').value);
+$('isbnIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleIsbn($('isbnIn').value)}});
+
+/* ---------- backup ---------- */
+$('exp').onclick=async()=>{
+  const d=new Date(),name=`maktabati-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const blob=new Blob([JSON.stringify({app:'maktabati',v:1,saved:d.toISOString(),books},null,1)],{type:'application/json'});
+  const file=new File([blob],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'نسخة مكتبتي'});meta('lastBackup',Date.now());render();return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  meta('lastBackup',Date.now());render();toast('انحفظت النسخة ('+books.length+' كتاب)');
+};
+$('imp').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{const j=JSON.parse(await f.text()),arr=Array.isArray(j)?j:j.books;if(!Array.isArray(arr))throw 0;
+    let n=0;for(const b of arr){if(b&&b.id&&b.title&&!books.some(x=>x.id===b.id)){if(!okImg(b.cover))b.cover='';await dbPut(b);books.push(b);n++}}
+    render();toast(n?'انسترجع '+n+' كتاب':'كل الكتب موجودة أصلاً');
+  }catch(err){toast('الملف مو صالح')}
+};
+
+/* ---------- start ---------- */
+dbAll().then(a=>{books=a||[];render()}).catch(()=>{render();toast('التخزين مو متاح بهالمتصفح')});
+render();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
